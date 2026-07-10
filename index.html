@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finism Solutions Pvt Ltd</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0f1e3c;
+      --navy2:  #172444;
+      --gold:   #c9a84c;
+      --gold2:  #e8c96e;
+      --light:  #f5f5f0;
+      --white:  #ffffff;
+      --muted:  #8a94a6;
+      --text:   #2d3442;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(15, 30, 60, 0.96);
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--navy);
+      letter-spacing: -1px;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.5px;
+    }
+
+    .logo-text span {
+      color: var(--gold);
+    }
+
+    nav a.nav-cta {
+      background: var(--gold);
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    nav a.nav-cta:hover { background: var(--gold2); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy2) 60%, #1e3060 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      top: -100px; right: -150px;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+      bottom: -80px; left: -100px;
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 780px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.35);
+      color: var(--gold2);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.75;
+      max-width: 580px;
+      margin: 0 auto 40px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 15px 36px;
+      border-radius: 8px;
+      letter-spacing: 0.3px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,168,76,0.45);
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      background: var(--light);
+      padding: 100px 24px;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto 64px;
+      line-height: 1.7;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 36px 30px;
+      box-shadow: 0 2px 16px rgba(15,30,60,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+      border-top: 3px solid transparent;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 32px rgba(15,30,60,0.12);
+      border-top-color: var(--gold);
+    }
+
+    .card-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 100px 24px;
+      background: var(--white);
+    }
+
+    .about-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-inner p {
+      font-size: 1.05rem;
+      color: #4a5260;
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    .about-inner p:last-child { margin-bottom: 0; }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      border-radius: 2px;
+      margin: 32px auto;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: var(--navy);
+      padding: 100px 24px;
+      text-align: center;
+    }
+
+    .contact .section-title { color: var(--white); }
+    .contact .section-sub   { color: rgba(255,255,255,0.55); }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact-item {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .contact-item:hover {
+      background: rgba(201,168,76,0.12);
+      border-color: rgba(201,168,76,0.4);
+    }
+
+    .contact-item span.ci-icon { font-size: 20px; }
+
+    .contact-item span.ci-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .contact-item span.ci-text small {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .contact-item span.ci-text strong {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080f1f;
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    footer span { color: rgba(201,168,76,0.6); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 16px 20px; }
+      .cards { grid-template-columns: 1fr; }
+      .contact-grid { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">
+      <div class="logo-mark">Fi</div>
+      <span class="logo-text">Finism <span>Solutions</span></span>
+    </a>
+    <a href="#contact" class="nav-cta">Get in Touch</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-badge">Consulting &amp; Advisory</div>
+      <h1>Turning Complexity Into<br /><em>Clarity &amp; Growth</em></h1>
+      <p>
+        Finism Solutions is a Bangalore-based consulting firm helping businesses
+        navigate strategy, technology, and operations — so you can focus on
+        what matters most.
+      </p>
+      <a href="#services" class="hero-cta">Explore Our Services</a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">
+      We partner with organisations at every stage — from startups to
+      established enterprises — delivering pragmatic, high-impact solutions.
+    </p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Business &amp; Strategy Consulting</h3>
+        <p>
+          We help you define direction, sharpen competitive positioning, and
+          build execution roadmaps that translate vision into measurable results.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h3>Technology Advisory</h3>
+        <p>
+          From digital transformation to system architecture, we bridge the gap
+          between business goals and the technology investments that best serve them.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <h3>Operations &amp; Process Improvement</h3>
+        <p>
+          We identify inefficiencies, redesign workflows, and build the operating
+          muscle that lets your teams move faster with less friction.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <h3>Fractional &amp; Project-Based Engagements</h3>
+        <p>
+          Not every problem needs a full-time hire. We offer senior consulting
+          capacity on a project or retainer basis — right-sized to your needs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <p class="section-label">About Us</p>
+      <h2 class="section-title">Built on Trust. Driven by Outcomes.</h2>
+      <div class="divider"></div>
+      <p>
+        Finism Solutions Pvt Ltd is headquartered in Bangalore and works with
+        clients across India. We believe great consulting is less about
+        delivering reports and more about working shoulder-to-shoulder with
+        leadership to solve real problems.
+      </p>
+      <p>
+        Our engagements are structured for clarity — clear scope, clear
+        milestones, clear accountability. Whether you need a strategic sounding
+        board or hands-on execution support, we bring the experience and
+        commitment to see it through.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Let's Start a Conversation</h2>
+    <p class="section-sub" style="margin-bottom: 48px;">
+      Reach out to discuss how we can help your organisation move forward.
+    </p>
+    <div class="contact-grid">
+      <a href="mailto:contact@finismsolutions.com" class="contact-item">
+        <span class="ci-icon">✉️</span>
+        <span class="ci-text">
+          <small>Email</small>
+          <strong>contact@finismsolutions.com</strong>
+        </span>
+      </a>
+      <div class="contact-item">
+        <span class="ci-icon">📍</span>
+        <span class="ci-text">
+          <small>Location</small>
+          <strong>Bangalore, India</strong>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2024 <span>Finism Solutions Pvt Ltd</span>. All rights reserved.
+  </footer>
+
+</body>
+</html>
