@@ -3,99 +3,184 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Finism Solutions Pvt Ltd</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <title>Finism Solutions — GCC Advisory</title>
+  <meta name="description" content="Finism Solutions helps mid-market, PE-backed, and enterprise companies build and scale Global Capability Centres in India. Powered with our GCC Brain. Sized to fit, not off-the-shelf." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
+    /* ===== RESET & BASE ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --navy:   #0f1e3c;
-      --navy2:  #172444;
-      --gold:   #c9a84c;
-      --gold2:  #e8c96e;
-      --light:  #f5f5f0;
-      --white:  #ffffff;
-      --muted:  #8a94a6;
-      --text:   #2d3442;
+      --purple-deep:    #3B1F70;
+      --purple-primary: #6D3FC0;
+      --purple-mid:     #7C3AED;
+      --purple-light:   #8B6FE0;
+      --purple-pale:    #F4F1FB;
+      --purple-tint:    #EDE8FA;
+      --purple-faint:   #F9F8FE;
+      --gold:           #FFD166;
+      --text-dark:      #241640;
+      --text-body:      #3D3450;
+      --text-muted:     #6B5F8A;
+      --white:          #FFFFFF;
+      --border:         #E8E3F5;
+
+      --font-head: 'Manrope', sans-serif;
+      --font-body: 'Inter', sans-serif;
+
+      --radius-sm:  8px;
+      --radius-md:  16px;
+      --radius-lg:  24px;
+      --radius-xl:  32px;
+
+      --shadow-sm:  0 1px 3px rgba(59,31,112,0.06), 0 1px 2px rgba(59,31,112,0.04);
+      --shadow-md:  0 4px 16px rgba(59,31,112,0.08), 0 2px 4px rgba(59,31,112,0.04);
+      --shadow-lg:  0 12px 40px rgba(59,31,112,0.12), 0 4px 12px rgba(59,31,112,0.06);
+
+      --max-w: 1160px;
+      --section-pad: 88px 24px;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', sans-serif;
-      color: var(--text);
+      font-family: var(--font-body);
+      color: var(--text-body);
       background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 60px;
-      background: rgba(15, 30, 60, 0.96);
-      backdrop-filter: blur(8px);
-    }
+    img { max-width: 100%; display: block; }
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
-    .logo-mark {
-      width: 38px;
-      height: 38px;
-      background: linear-gradient(135deg, var(--gold), var(--gold2));
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Playfair Display', serif;
+    /* ===== UTILITY ===== */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 11px;
       font-weight: 700;
-      font-size: 18px;
-      color: var(--navy);
-      letter-spacing: -1px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--purple-primary);
+      background: var(--purple-tint);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
     }
 
-    .logo-text {
-      font-family: 'Playfair Display', serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: 0.5px;
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
     }
 
-    .logo-text span {
-      color: var(--gold);
+    .section-sub {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-top: 16px;
+      line-height: 1.65;
     }
 
-    nav a.nav-cta {
-      background: var(--gold);
-      color: var(--navy);
-      text-decoration: none;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
       font-size: 14px;
       font-weight: 600;
-      padding: 10px 22px;
-      border-radius: 6px;
-      transition: background 0.2s;
+      padding: 13px 26px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: none;
     }
 
-    nav a.nav-cta:hover { background: var(--gold2); }
+    .btn-primary {
+      background: var(--purple-deep);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: var(--purple-primary); transform: translateY(-1px); box-shadow: var(--shadow-md); }
 
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      background: linear-gradient(160deg, var(--navy) 0%, var(--navy2) 60%, #1e3060 100%);
+    .btn-outline {
+      background: transparent;
+      color: var(--purple-deep);
+      border: 1.5px solid var(--purple-deep);
+    }
+    .btn-outline:hover { background: var(--purple-deep); color: var(--white); transform: translateY(-1px); }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo img { height: 30px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-body);
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--purple-primary); }
+
+    .nav-cta { margin-left: 8px; }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text-dark);
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: var(--white);
+      padding: 96px 24px 96px;
       text-align: center;
-      padding: 120px 24px 80px;
       position: relative;
       overflow: hidden;
     }
@@ -103,387 +188,790 @@
     .hero::before {
       content: '';
       position: absolute;
-      width: 700px; height: 700px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
-      top: -100px; right: -150px;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, rgba(109,63,192,0.08) 0%, transparent 70%);
       pointer-events: none;
     }
 
-    .hero::after {
-      content: '';
-      position: absolute;
-      width: 500px; height: 500px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
-      bottom: -80px; left: -100px;
-      pointer-events: none;
-    }
-
-    .hero-inner { position: relative; z-index: 1; max-width: 780px; }
-
-    .hero-badge {
-      display: inline-block;
-      background: rgba(201,168,76,0.15);
-      border: 1px solid rgba(201,168,76,0.35);
-      color: var(--gold2);
-      font-size: 12px;
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      color: var(--purple-primary);
+      background: var(--purple-tint);
       padding: 6px 16px;
-      border-radius: 20px;
+      border-radius: 100px;
       margin-bottom: 28px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .hero-eyebrow .dot {
+      width: 6px; height: 6px;
+      background: var(--purple-light);
+      border-radius: 50%;
     }
 
     .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.2;
-      margin-bottom: 22px;
+      font-family: var(--font-head);
+      font-size: clamp(38px, 5.5vw, 68px);
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      max-width: 820px;
+      margin: 0 auto 12px;
     }
 
-    .hero h1 em {
-      font-style: normal;
-      color: var(--gold);
+    .hero h1 .accent { color: var(--purple-primary); }
+
+    .hero-tagline {
+      font-family: var(--font-head);
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 500;
+      color: var(--purple-light);
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
     }
 
-    .hero p {
-      font-size: 1.1rem;
-      color: rgba(255,255,255,0.72);
-      line-height: 1.75;
-      max-width: 580px;
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 540px;
       margin: 0 auto 40px;
-    }
-
-    .hero-cta {
-      display: inline-block;
-      background: linear-gradient(135deg, var(--gold), var(--gold2));
-      color: var(--navy);
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 15px 36px;
-      border-radius: 8px;
-      letter-spacing: 0.3px;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 20px rgba(201,168,76,0.35);
-    }
-
-    .hero-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(201,168,76,0.45);
-    }
-
-    /* ── SERVICES ── */
-    .services {
-      background: var(--light);
-      padding: 100px 24px;
-    }
-
-    .section-label {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 14px;
-    }
-
-    .section-title {
-      text-align: center;
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 16px;
-    }
-
-    .section-sub {
-      text-align: center;
-      color: var(--muted);
-      font-size: 1rem;
-      max-width: 520px;
-      margin: 0 auto 64px;
       line-height: 1.7;
     }
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 28px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: var(--white);
-      border-radius: 14px;
-      padding: 36px 30px;
-      box-shadow: 0 2px 16px rgba(15,30,60,0.07);
-      transition: transform 0.25s, box-shadow 0.25s;
-      border-top: 3px solid transparent;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 32px rgba(15,30,60,0.12);
-      border-top-color: var(--gold);
-    }
-
-    .card-icon {
-      width: 52px; height: 52px;
-      background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
-      border-radius: 12px;
+    .hero-actions {
       display: flex;
-      align-items: center;
       justify-content: center;
-      font-size: 24px;
-      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 0;
     }
 
-    .card h3 {
-      font-size: 1.05rem;
+    /* ===== ABOUT ===== */
+    .about {
+      padding: var(--section-pad);
+      background: var(--purple-faint);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    .about-card-icon {
+      width: 52px; height: 52px;
+      background: var(--purple-tint);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .about-card h3 {
+      font-family: var(--font-head);
+      font-size: 20px;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--text-dark);
       margin-bottom: 10px;
     }
 
-    .card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.7;
+    .about-card p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.65;
     }
 
-    /* ── ABOUT ── */
-    .about {
-      padding: 100px 24px;
+    .about-text .section-sub { max-width: 100%; }
+
+    .about-points {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .about-point {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .about-point-icon {
+      width: 32px; height: 32px;
+      min-width: 32px;
+      background: var(--purple-tint);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 2px;
+    }
+
+    .about-point-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+    }
+    .about-point-text p { font-size: 14px; color: var(--text-muted); }
+
+    /* ===== SERVICES CATALOGUE ===== */
+    .services {
+      padding: var(--section-pad);
       background: var(--white);
     }
 
-    .about-inner {
-      max-width: 820px;
-      margin: 0 auto;
-      text-align: center;
+    .services-header { margin-bottom: 52px; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
 
-    .about-inner p {
-      font-size: 1.05rem;
-      color: #4a5260;
-      line-height: 1.85;
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--purple-primary), var(--purple-light));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      width: 48px; height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
       margin-bottom: 18px;
     }
 
-    .about-inner p:last-child { margin-bottom: 0; }
-
-    .divider {
-      width: 60px;
-      height: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--gold2));
-      border-radius: 2px;
-      margin: 32px auto;
-    }
-
-    /* ── CONTACT ── */
-    .contact {
-      background: var(--navy);
-      padding: 100px 24px;
-      text-align: center;
-    }
-
-    .contact .section-title { color: var(--white); }
-    .contact .section-sub   { color: rgba(255,255,255,0.55); }
-
-    .contact-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      justify-content: center;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .contact-item {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 10px;
-      padding: 20px 28px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      transition: background 0.2s, border-color 0.2s;
-    }
-
-    .contact-item:hover {
-      background: rgba(201,168,76,0.12);
-      border-color: rgba(201,168,76,0.4);
-    }
-
-    .contact-item span.ci-icon { font-size: 20px; }
-
-    .contact-item span.ci-text {
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-    }
-
-    .contact-item span.ci-text small {
-      font-size: 10px;
+    .service-card h3 {
+      font-family: var(--font-head);
+      font-size: 17px;
       font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 2px;
+      color: var(--text-dark);
+      margin-bottom: 10px;
     }
 
-    .contact-item span.ci-text strong {
+    .service-card p {
       font-size: 14px;
-      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ===== WHO WE SERVE ===== */
+    .serve {
+      padding: var(--section-pad);
+      background: var(--purple-pale);
+    }
+
+    .serve-header { margin-bottom: 52px; }
+
+    .serve-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .serve-tab {
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .serve-tab.dark {
+      background: var(--purple-deep);
+      color: var(--white);
+    }
+    .serve-tab.medium {
+      background: var(--purple-primary);
+      color: var(--white);
+    }
+    .serve-tab.light-purple {
+      background: var(--purple-mid);
       color: var(--white);
     }
 
-    /* ── FOOTER ── */
-    footer {
-      background: #080f1f;
-      text-align: center;
-      padding: 28px 24px;
-      font-size: 13px;
-      color: rgba(255,255,255,0.3);
+    .serve-tab-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 18px;
     }
 
-    footer span { color: rgba(201,168,76,0.6); }
+    .serve-tab.dark   .serve-tab-badge { background: rgba(255,255,255,0.12); color: var(--gold); }
+    .serve-tab.medium .serve-tab-badge { background: rgba(255,255,255,0.15); color: var(--gold); }
+    .serve-tab.light-purple .serve-tab-badge { background: rgba(255,255,255,0.15); color: var(--gold); }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 640px) {
-      nav { padding: 16px 20px; }
-      .cards { grid-template-columns: 1fr; }
-      .contact-grid { flex-direction: column; align-items: stretch; }
+    .serve-tab h3 {
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .serve-tab .serve-desc {
+      font-size: 14px;
+      opacity: 0.75;
+      line-height: 1.55;
+    }
+
+    /* ===== WHY FINISM ===== */
+    .why {
+      padding: var(--section-pad);
+      background: var(--white);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .why-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .why-card {
+      background: var(--purple-faint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: all 0.2s;
+    }
+    .why-card:hover { background: var(--purple-tint); border-color: var(--purple-light); }
+
+    .why-card-num {
+      font-family: var(--font-head);
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--purple-primary);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .why-card h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .why-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    .why-text .section-sub { max-width: 100%; }
+
+    .why-list {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .why-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .why-item-check {
+      width: 22px; height: 22px;
+      min-width: 22px;
+      background: var(--purple-deep);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 2px;
+    }
+
+    .why-item-check svg { width: 12px; height: 12px; }
+
+    .why-item p { font-size: 15px; color: var(--text-body); line-height: 1.55; }
+
+
+    /* ===== CTA BANNER ===== */
+    .cta-banner {
+      background: var(--purple-deep);
+      padding: 80px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(139,111,224,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(124,58,237,0.2) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cta-banner h2 {
+      font-family: var(--font-head);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .cta-banner p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.7);
+      max-width: 480px;
+      margin: 0 auto 40px;
+      position: relative;
+    }
+
+    .cta-banner .cta-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--purple-deep);
+      font-weight: 700;
+    }
+    .btn-gold:hover { background: #ffe08a; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(255,209,102,0.35); }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      padding: var(--section-pad);
+      background: var(--purple-faint);
+      text-align: center;
+    }
+
+    .contact .section-sub { margin: 0 auto 28px; }
+
+    .contact-email-link {
+      display: inline-block;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--purple-primary);
+      border-bottom: 2px solid var(--purple-tint);
+      padding-bottom: 2px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .contact-email-link:hover { color: var(--purple-deep); border-color: var(--purple-primary); }
+
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      :root { --section-pad: 64px 20px; }
+
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .about-grid,
+      .why-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      .about-visual { order: -1; }
+
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .serve-tabs { grid-template-columns: 1fr; }
+
+      .why-cards { grid-template-columns: repeat(2, 1fr); }
+      .why-text { order: -1; }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .why-cards { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
+  <!-- ======= NAV ======= -->
   <nav>
-    <a href="#" class="logo">
-      <div class="logo-mark">Fi</div>
-      <span class="logo-text">Finism <span>Solutions</span></span>
-    </a>
-    <a href="#contact" class="nav-cta">Get in Touch</a>
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="images/Finism Logo.png" alt="Finism Solutions" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#who-we-serve">Who We Serve</a></li>
+        <li><a href="#why-finism">Why Finism</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary nav-cta">Get in Touch</a>
+      <button class="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-inner">
-      <div class="hero-badge">Consulting &amp; Advisory</div>
-      <h1>Turning Complexity Into<br /><em>Clarity &amp; Growth</em></h1>
-      <p>
-        Finism Solutions is a Bangalore-based consulting firm helping businesses
-        navigate strategy, technology, and operations — so you can focus on
-        what matters most.
+  <!-- ======= HERO ======= -->
+  <section class="hero">
+    <div class="container">
+      <h1>Build Your <span class="accent">Global Capability Centre.</span> Right, First Time.</h1>
+      <p class="hero-tagline">Sized to fit. Not off-the-shelf.</p>
+      <p class="hero-sub">
+        We help mid-market, PE-backed, and enterprise companies set up and scale GCCs in India. One partner. Clear process. No surprises.
       </p>
-      <a href="#services" class="hero-cta">Explore Our Services</a>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section class="services" id="services">
-    <p class="section-label">What We Do</p>
-    <h2 class="section-title">Our Services</h2>
-    <p class="section-sub">
-      We partner with organisations at every stage — from startups to
-      established enterprises — delivering pragmatic, high-impact solutions.
-    </p>
-    <div class="cards">
-      <div class="card">
-        <div class="card-icon">📊</div>
-        <h3>Business &amp; Strategy Consulting</h3>
-        <p>
-          We help you define direction, sharpen competitive positioning, and
-          build execution roadmaps that translate vision into measurable results.
-        </p>
-      </div>
-      <div class="card">
-        <div class="card-icon">⚙️</div>
-        <h3>Technology Advisory</h3>
-        <p>
-          From digital transformation to system architecture, we bridge the gap
-          between business goals and the technology investments that best serve them.
-        </p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🔄</div>
-        <h3>Operations &amp; Process Improvement</h3>
-        <p>
-          We identify inefficiencies, redesign workflows, and build the operating
-          muscle that lets your teams move faster with less friction.
-        </p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🤝</div>
-        <h3>Fractional &amp; Project-Based Engagements</h3>
-        <p>
-          Not every problem needs a full-time hire. We offer senior consulting
-          capacity on a project or retainer basis — right-sized to your needs.
-        </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Start a Conversation →</a>
+        <a href="#services" class="btn btn-outline">Our Services</a>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
+  <!-- ======= ABOUT ======= -->
   <section class="about" id="about">
-    <div class="about-inner">
-      <p class="section-label">About Us</p>
-      <h2 class="section-title">Built on Trust. Driven by Outcomes.</h2>
-      <div class="divider"></div>
-      <p>
-        Finism Solutions Pvt Ltd is headquartered in Bangalore and works with
-        clients across India. We believe great consulting is less about
-        delivering reports and more about working shoulder-to-shoulder with
-        leadership to solve real problems.
-      </p>
-      <p>
-        Our engagements are structured for clarity — clear scope, clear
-        milestones, clear accountability. Whether you need a strategic sounding
-        board or hands-on execution support, we bring the experience and
-        commitment to see it through.
-      </p>
-    </div>
-  </section>
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-card">
+            <div class="about-card-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+              </svg>
+            </div>
+            <h3>One partner who owns it all</h3>
+            <p>We handle everything from feasibility and legal setup to talent, workspace, and ongoing operations. One thread running through the whole journey.</p>
+          </div>
+        </div>
 
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <p class="section-label">Contact</p>
-    <h2 class="section-title">Let's Start a Conversation</h2>
-    <p class="section-sub" style="margin-bottom: 48px;">
-      Reach out to discuss how we can help your organisation move forward.
-    </p>
-    <div class="contact-grid">
-      <a href="mailto:contact@finismsolutions.com" class="contact-item">
-        <span class="ci-icon">✉️</span>
-        <span class="ci-text">
-          <small>Email</small>
-          <strong>contact@finismsolutions.com</strong>
-        </span>
-      </a>
-      <div class="contact-item">
-        <span class="ci-icon">📍</span>
-        <span class="ci-text">
-          <small>Location</small>
-          <strong>Bangalore, India</strong>
-        </span>
+        <div class="about-text">
+          <span class="section-label">About Finism Solutions</span>
+          <h2 class="section-title">Built for the buyers big firms find too small to chase</h2>
+          <p class="section-sub">
+            Finism Solutions is headquartered in Bangalore. We work with companies across India. The mid-market GCC segment is underserved and that is exactly who we built this for.
+          </p>
+
+          <div class="about-points">
+            <div class="about-point">
+              <div class="about-point-icon" style="width:32px;height:32px;background:linear-gradient(135deg,#6D3FC0,#9B6FE8);border-radius:7px;display:flex;align-items:center;justify-content:center;">
+                <span style="color:#fff;font-family:'Manrope',sans-serif;font-size:10px;font-weight:800;letter-spacing:0.04em;line-height:1;">AI</span>
+              </div>
+              <div class="about-point-text">
+                <strong>Powered with our GCC Brain</strong>
+                <p>Every engagement runs on our GCC Brain, a Digital Brain system powered with years of GCC knowledge and skills. It keeps getting smarter with our every client experience.</p>
+              </div>
+            </div>
+            <div class="about-point">
+              <div class="about-point-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="8" y="2" width="8" height="4" rx="1"/><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/>
+                </svg>
+              </div>
+              <div class="about-point-text">
+                <strong>Clear Scope. Clear Milestones. Clear Accountability.</strong>
+                <p>Every engagement is structured for clarity. You always know what we own, what's next, and where things stand.</p>
+              </div>
+            </div>
+            <div class="about-point">
+              <div class="about-point-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </div>
+              <div class="about-point-text">
+                <strong>Shoulder-to-Shoulder Execution</strong>
+                <p>We work alongside your leadership team. Less reports, more doing. The goal is capability that lasts after we leave.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer>
-    &copy; 2024 <span>Finism Solutions Pvt Ltd</span>. All rights reserved.
-  </footer>
+  <!-- ======= SERVICES ======= -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-header">
+        <span class="section-label">GCC as a Service</span>
+        <h2 class="section-title">Six connected service lines.<br/>Powered with a GCC Brain.</h2>
+        <p class="section-sub">Six service lines. One delivery model. Everything works together so nothing gets lost between vendors.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon" style="background:#EDE8FA;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="7" r="3"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/>
+            </svg>
+          </div>
+          <h3>Talent Acquisition</h3>
+          <p>Recruitment, compensation benchmarking, employer branding, and operating model design. We help you hire well and set the right foundation from the start.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon" style="background:#EDE8FA;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="8" width="18" height="13" rx="1"/><path d="M9 21V8"/><path d="M15 21V8"/><path d="M1 8l11-5 11 5"/>
+            </svg>
+          </div>
+          <h3>Workspace</h3>
+          <p>Location selection, space planning, and branded fit-outs. Your team gets a workspace that feels like yours from day one.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon" style="background:#EDE8FA;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="5" rx="1"/><rect x="2" y="10" width="20" height="5" rx="1"/><rect x="2" y="17" width="20" height="4" rx="1"/><circle cx="6" cy="5.5" r="0.8" fill="#6D3FC0"/><circle cx="6" cy="12.5" r="0.8" fill="#6D3FC0"/><circle cx="6" cy="19.5" r="0.8" fill="#6D3FC0"/>
+            </svg>
+          </div>
+          <h3>Infrastructure</h3>
+          <p>IT setup, network connectivity, end-user computing, and technology procurement. Your team can hit the ground running on day one.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon" style="background:#EDE8FA;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M18 2v4"/><path d="M20 4h-4"/>
+            </svg>
+          </div>
+          <h3>Operations</h3>
+          <p>Compliance, finance, payroll, HR, legal, and governance. The back-office runs properly so you can focus on building your team.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon" style="background:#EDE8FA;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><path d="M3 20h18"/>
+            </svg>
+          </div>
+          <h3>GCC Consulting</h3>
+          <p>Strategic advisory, benchmarking, and best-practice frameworks. We help you make the right calls at every stage of your GCC's growth.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon" style="background:#EDE8FA;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <h3>Transformation</h3>
+          <p>L&amp;D, Centre of Excellence design, expansion strategy, and insourcing advisory. At BOT transfer, you also get your own copy of the GCC Brain as institutional IP.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= WHO WE SERVE ======= -->
+  <section class="serve" id="who-we-serve">
+    <div class="container">
+      <div class="serve-header">
+        <span class="section-label">Who We Serve</span>
+        <h2 class="section-title">Tailored to your org size.</h2>
+        <p class="section-sub">The platform is the same. What changes is the scale, the starting point, and what you need from us.</p>
+      </div>
+
+      <div class="serve-tabs">
+
+        <div class="serve-tab dark">
+          <div class="serve-tab-badge">Build Fast</div>
+          <h3>Mid-Market</h3>
+          <p class="serve-desc">Revenue $100M to $1B. First-time GCC. You need a low-capital start, a clear path to ownership, and one partner who handles the build end to end.</p>
+        </div>
+
+        <div class="serve-tab medium">
+          <div class="serve-tab-badge">Repeatable Across Portfolio</div>
+          <h3>PE-Backed</h3>
+          <p class="serve-desc">Portfolio companies, led by the operating partner. The first centre sets the model. Every portco after that launches faster on a proven playbook.</p>
+        </div>
+
+        <div class="serve-tab light-purple">
+          <div class="serve-tab-badge">Build to Scale &amp; Transform</div>
+          <h3>Enterprise</h3>
+          <p class="serve-desc">Building fast at scale or fixing what already exists. Multi-city, multi-function, with the GCC Brain giving your leadership full visibility across the organisation.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= WHY FINISM ======= -->
+  <section class="why" id="why-finism">
+    <div class="container">
+      <div class="why-grid">
+
+        <div class="why-cards">
+          <div class="why-card">
+            <div class="why-card-num">6</div>
+            <h4>Integrated Service Lines</h4>
+            <p>One platform, not a patchwork of vendors</p>
+          </div>
+          <div class="why-card">
+            <div class="why-card-num">Day 1</div>
+            <h4>Delivery-Ready</h4>
+            <p>Built for GCCs that need to operate from day one</p>
+          </div>
+          <div class="why-card">
+            <div class="why-card-num">3×</div>
+            <h4>Segment Focus</h4>
+            <p>Mid-market, PE-backed, and enterprise. All underserved by the Big 4.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-card-num">GCC</div>
+            <h4>Brain</h4>
+            <p>Our digital knowledge system learns from every build and makes the next one faster</p>
+          </div>
+        </div>
+
+        <div class="why-text">
+          <span class="section-label">Why Finism</span>
+          <h2 class="section-title">Cost is no longer the pitch. Capability is.</h2>
+          <p class="section-sub">
+            The companies that come to us are not looking for cost savings on paper. They want a partner who can actually deliver, not just advise.
+          </p>
+
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-item-check">
+                <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <p>We serve the segment that Big 4, Zinnov, and ANSR find too small. We built the platform specifically for them.</p>
+            </div>
+            <div class="why-item">
+              <div class="why-item-check">
+                <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <p>The GCC Brain tracks every build across your portfolio. Each new centre launches faster because we are not starting from scratch.</p>
+            </div>
+            <div class="why-item">
+              <div class="why-item-check">
+                <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <p>Every engagement has a defined scope, clear milestones, and one point of accountability. No ambiguity about who owns what.</p>
+            </div>
+            <div class="why-item">
+              <div class="why-item-check">
+                <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <p>We work on retainer, project, or full-service engagements. Sized to what you actually need, not a standard package.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======= CTA BANNER ======= -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Ready to build your GCC the right way?</h2>
+      <p>Tell us where you are and what you're trying to build. We'll take it from there.</p>
+    </div>
+  </section>
+
+  <!-- ======= CONTACT ======= -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <span class="section-label">Contact Us</span>
+      <h2 class="section-title">Let's Start a Conversation</h2>
+      <p class="section-sub">Reach out and we'll get back to you.</p>
+      <a class="contact-email-link" href="mailto:contact@finismsolutions.com">contact@finismsolutions.com</a>
+    </div>
+  </section>
+
+
+  <script>
+    // Mobile menu toggle (simple version)
+    const hamburger = document.querySelector('.nav-hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    const navCta = document.querySelector('.nav-cta');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.style.display === 'flex';
+      if (isOpen) {
+        navLinks.style.display = '';
+        navCta.style.display = '';
+        hamburger.style.opacity = '1';
+      } else {
+        navLinks.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:white;padding:20px 24px 28px;gap:20px;box-shadow:0 16px 32px rgba(0,0,0,0.1);border-top:1px solid #E8E3F5;z-index:99;';
+        navCta.style.cssText = 'display:flex;margin:8px 24px 0;width:calc(100% - 48px);justify-content:center;';
+        hamburger.style.opacity = '0.6';
+      }
+    });
+
+    // Close menu on link click
+    document.querySelectorAll('.nav-links a, .nav-cta').forEach(el => {
+      el.addEventListener('click', () => {
+        navLinks.style.display = '';
+        navCta.style.display = '';
+        hamburger.style.opacity = '1';
+      });
+    });
+
+    // Smooth active nav highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.nav-links a');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(l => l.style.color = '');
+          const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+          if (active) active.style.color = '#6D3FC0';
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => observer.observe(s));
+
+  </script>
 
 </body>
 </html>
