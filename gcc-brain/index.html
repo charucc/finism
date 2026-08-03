@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2PZZZFEZ30"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2PZZZFEZ30');
+  </script>
+  <title>The GCC Brain — How Finism Works | Finism Solutions</title>
+  <meta name="description" content="The GCC Brain is the method behind everything Finism builds: AI workflows that draft the heavy lifting, with a practitioner shaping every output. Faster, more consistent, leaner GCC builds." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple-deep:    #3B1F70;
+      --purple-primary: #6D3FC0;
+      --purple-mid:     #7C3AED;
+      --purple-light:   #8B6FE0;
+      --purple-pale:    #F4F1FB;
+      --purple-tint:    #EDE8FA;
+      --purple-faint:   #F9F8FE;
+      --gold:           #FFD166;
+      --teal:           #2CC7C2;
+      --teal-bright:    #34E1DB;
+      --text-dark:      #241640;
+      --text-body:      #3D3450;
+      --text-muted:     #6B5F8A;
+      --white:          #FFFFFF;
+      --border:         #E8E3F5;
+
+      --font-head: 'Manrope', sans-serif;
+      --font-body: 'Inter', sans-serif;
+
+      --radius-sm:  8px;
+      --radius-md:  16px;
+      --radius-lg:  24px;
+      --radius-xl:  32px;
+
+      --shadow-sm:  0 1px 3px rgba(59,31,112,0.06), 0 1px 2px rgba(59,31,112,0.04);
+      --shadow-md:  0 4px 16px rgba(59,31,112,0.08), 0 2px 4px rgba(59,31,112,0.04);
+      --shadow-lg:  0 12px 40px rgba(59,31,112,0.12), 0 4px 12px rgba(59,31,112,0.06);
+
+      --max-w: 1160px;
+      --section-pad: 88px 24px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-body);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== UTILITY ===== */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--purple-primary);
+      background: var(--purple-tint);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-top: 16px;
+      line-height: 1.65;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--purple-deep);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: var(--purple-primary); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--purple-deep);
+      border: 1.5px solid var(--purple-deep);
+    }
+    .btn-outline:hover { background: var(--purple-deep); color: var(--white); transform: translateY(-1px); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--purple-deep);
+      font-weight: 700;
+    }
+    .btn-gold:hover { background: #ffe08a; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(255,209,102,0.35); }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo img { height: 30px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-body);
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--purple-primary); }
+    .nav-links a.active { color: var(--purple-primary); font-weight: 600; }
+
+    .nav-cta { margin-left: 8px; }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text-dark);
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: var(--white);
+      padding: 88px 24px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, rgba(109,63,192,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--purple-primary);
+      background: var(--purple-tint);
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .hero-eyebrow.eyebrow-plain {
+      background: transparent;
+      padding: 0;
+      color: var(--purple-primary);
+    }
+
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(38px, 5.5vw, 66px);
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      max-width: 820px;
+      margin: 0 auto 20px;
+    }
+    .hero h1 .accent { color: var(--purple-primary); }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 20px;
+      line-height: 1.7;
+    }
+
+    .hero-lead {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .hero-lead p {
+      font-size: 16px;
+      color: var(--text-body);
+      line-height: 1.75;
+      margin-top: 18px;
+    }
+    .hero-lead p .em { color: var(--text-dark); font-weight: 600; }
+
+    /* ===== BENEFITS ===== */
+    .benefits {
+      padding: var(--section-pad);
+      background: var(--purple-faint);
+    }
+
+    .benefits-header { text-align: center; margin-bottom: 52px; }
+    .benefits-header .section-sub { margin-left: auto; margin-right: auto; }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .benefit-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .benefit-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--purple-primary), var(--purple-light));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .benefit-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: transparent; }
+    .benefit-card:hover::before { opacity: 1; }
+
+    .benefit-icon {
+      width: 52px; height: 52px;
+      background: var(--purple-tint);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .benefit-card h3 {
+      font-family: var(--font-head);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+    .benefit-card p { font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ===== HOW IT WORKS / LAYERS ===== */
+    .how {
+      padding: var(--section-pad);
+      background: var(--white);
+    }
+
+    .how-header { text-align: center; margin-bottom: 56px; }
+    .how-header .section-sub { margin-left: auto; margin-right: auto; }
+
+    .layers {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+      padding-left: 56px;
+    }
+
+    /* Vertical spine running through the layer nodes */
+    .layers::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 12px;
+      bottom: 64px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--purple-light), var(--purple-deep));
+    }
+
+    .layer {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .layer:hover { transform: translateX(4px); box-shadow: var(--shadow-md); }
+
+    /* Node dot on the spine */
+    .layer::before {
+      content: '';
+      position: absolute;
+      left: -45px;
+      top: 30px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--purple-primary);
+      box-shadow: 0 0 0 4px var(--white);
+    }
+
+    .layer-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .layer-icon {
+      width: 44px; height: 44px;
+      min-width: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .layer-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--purple-primary);
+    }
+
+    .layer-title {
+      font-family: var(--font-head);
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .layer-desc { font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+
+    /* Ascent of colour intensity across the four layers */
+    .layer.l1 { background: var(--purple-faint); }
+    .layer.l1 .layer-icon { background: var(--purple-tint); }
+
+    .layer.l2 { background: var(--purple-faint); }
+    .layer.l2 .layer-icon { background: var(--purple-tint); }
+
+    .layer.l3 { background: var(--purple-pale); }
+    .layer.l3 .layer-icon { background: #E0D6F5; }
+
+    /* Layer 4 — the deliverable emerges. Deep purple + gold accent. */
+    .layer.l4 {
+      background: linear-gradient(135deg, var(--purple-deep) 0%, #5A2FA6 100%);
+      border-color: transparent;
+    }
+    .layer.l4::before { border-color: var(--gold); }
+    .layer.l4 .layer-icon { background: rgba(255,255,255,0.14); }
+    .layer.l4 .layer-label { color: var(--gold); }
+    .layer.l4 .layer-title { color: var(--white); }
+    .layer.l4 .layer-desc { color: rgba(255,255,255,0.78); }
+
+    /* Human-in-the-loop pill on Layer 4 */
+    .layer-human {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 100px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--white);
+    }
+    .layer-human .teal-dot {
+      width: 8px; height: 8px;
+      background: var(--teal-bright);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(52,225,219,0.25);
+    }
+    .layer-human strong { font-weight: 700; }
+
+    /* ===== CTA BANNER ===== */
+    .cta-banner {
+      background: var(--purple-deep);
+      padding: 80px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(139,111,224,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(124,58,237,0.2) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-banner .section-label {
+      background: rgba(255,255,255,0.12);
+      color: var(--gold);
+      position: relative;
+    }
+    .cta-banner h2 {
+      font-family: var(--font-head);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .cta-banner p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.7);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      position: relative;
+    }
+    .cta-banner .cta-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-inner img { height: 26px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 14px; color: var(--text-muted); transition: color 0.15s; }
+    .footer-links a:hover { color: var(--purple-primary); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      :root { --section-pad: 64px 20px; }
+
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .benefits-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .layers { padding-left: 0; }
+      .layers::before { display: none; }
+      .layer::before { display: none; }
+      .layer { padding: 24px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======= NAV ======= -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="/" class="nav-logo">
+        <img src="/images/finism-logo.png" alt="Finism Solutions" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#who-we-serve">Who We Serve</a></li>
+        <li><a href="/gcc-brain" class="active">GCC Brain</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <a href="/#contact" class="btn btn-primary nav-cta">Get in Touch</a>
+      <button class="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======= HERO ======= -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-eyebrow eyebrow-plain">How Finism Works</span>
+      <h1>The <span class="accent">GCC Brain</span></h1>
+      <p class="hero-sub">
+        This is the method behind everything we build. It helps us work faster, stay consistent, and keep your costs down.
+      </p>
+      <div class="hero-lead">
+        <p>Every GCC needs the same core work done. A business case, an org design, HR policies, employer branding, a talent map, workspace planning, and more. Most GCC service providers build each one from scratch, by hand, every time.</p>
+        <p>The GCC Brain is our answer to that. It is a set of AI workflows that do the first heavy draft of each task in hours. Then a Finism practitioner, <span class="em">the human in the loop</span>, checks and shapes every output with you. The AI does the heavy lifting. The practitioner makes the judgement calls. It is not a product you log into. It is simply how we work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= BENEFITS ======= -->
+  <section class="benefits">
+    <div class="container">
+      <div class="benefits-header">
+        <span class="section-label">What this means for you</span>
+        <h2 class="section-title">The same core work, done a better way</h2>
+        <p class="section-sub">Three things change when the GCC Brain does the first draft and a practitioner shapes the rest.</p>
+      </div>
+
+      <div class="benefits-grid">
+
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <h3>Faster</h3>
+          <p>Weeks of work, done in days. The first draft is ready in hours. Our practitioners spend their time refining it with you, not starting from a blank page.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <h3>More consistent</h3>
+          <p>Every deliverable follows a proven method, not one person's memory. You get the same high standard on the first build and the fiftieth.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 18l-9.5-9.5-5 5L1 6"/><path d="M17 18h6v-6"/>
+            </svg>
+          </div>
+          <h3>Leaner</h3>
+          <p>Less manual work means a lower cost. And you keep the practitioner judgement that makes the output usable.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= HOW IT WORKS ======= -->
+  <section class="how">
+    <div class="container">
+      <div class="how-header">
+        <span class="section-label">How it works</span>
+        <h2 class="section-title">Four layers, from your information<br/>to the finished work</h2>
+        <p class="section-sub">Each layer builds on the one before it, turning your inputs into a finished deliverable.</p>
+      </div>
+
+      <div class="layers">
+
+        <div class="layer l1">
+          <div class="layer-top">
+            <div class="layer-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
+              </svg>
+            </div>
+            <div>
+              <div class="layer-label">Layer 1</div>
+              <div class="layer-title">Your information</div>
+            </div>
+          </div>
+          <p class="layer-desc">It starts with your inputs. Global HR documents. Employer branding answers. Your target operating model. We gather them the same way every time, so nothing gets missed.</p>
+        </div>
+
+        <div class="layer l2">
+          <div class="layer-top">
+            <div class="layer-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5l4 8.5M17 7.5l-4 8.5M7 6h10"/>
+              </svg>
+            </div>
+            <div>
+              <div class="layer-label">Layer 2</div>
+              <div class="layer-title">How it connects</div>
+            </div>
+          </div>
+          <p class="layer-desc">Then we map how the pieces fit together. A policy links to a role. A role links to the org. This turns a stack of documents into something we can use.</p>
+        </div>
+
+        <div class="layer l3">
+          <div class="layer-top">
+            <div class="layer-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/>
+              </svg>
+            </div>
+            <div>
+              <div class="layer-label">Layer 3</div>
+              <div class="layer-title">Our GCC knowledge</div>
+            </div>
+          </div>
+          <p class="layer-desc">Next comes what we know about building GCCs in India. What employment laws apply. What statutory and compliance rules to follow. What to check when benchmarking salaries. This is years of practice, captured as a clear method. Every task follows the same expert approach.</p>
+        </div>
+
+        <div class="layer l4">
+          <div class="layer-top">
+            <div class="layer-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFD166" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="layer-label">Layer 4</div>
+              <div class="layer-title">The AI workflow</div>
+            </div>
+          </div>
+          <p class="layer-desc">Where the work gets done. Each workflow follows our method. It pulls together the current information, applies our rules, and produces the deliverable.</p>
+          <span class="layer-human">
+            <span class="teal-dot"></span>
+            <span>We keep a human in the loop, so a practitioner checks every output before it reaches you.</span>
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CTA BANNER ======= -->
+  <section class="cta-banner">
+    <div class="container">
+      <span class="section-label">See it on your own numbers</span>
+      <h2>A real business case for your company</h2>
+      <p>Cost, payback, and headcount, at no cost.</p>
+      <div class="cta-actions">
+        <a href="/#contact" class="btn btn-gold">Request a business case →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="/" class="nav-logo">
+        <img src="/images/finism-logo.png" alt="Finism Solutions" />
+      </a>
+      <div class="footer-links">
+        <a href="/#about">About</a>
+        <a href="/#services">Services</a>
+        <a href="/gcc-brain">GCC Brain</a>
+        <a href="/#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle (matches homepage behaviour)
+    const hamburger = document.querySelector('.nav-hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    const navCta = document.querySelector('.nav-cta');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.style.display === 'flex';
+      if (isOpen) {
+        navLinks.style.display = '';
+        navCta.style.display = '';
+        hamburger.style.opacity = '1';
+      } else {
+        navLinks.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:white;padding:20px 24px 28px;gap:20px;box-shadow:0 16px 32px rgba(0,0,0,0.1);border-top:1px solid #E8E3F5;z-index:99;';
+        navCta.style.cssText = 'display:flex;margin:8px 24px 0;width:calc(100% - 48px);justify-content:center;';
+        hamburger.style.opacity = '0.6';
+      }
+    });
+
+    document.querySelectorAll('.nav-links a, .nav-cta').forEach(el => {
+      el.addEventListener('click', () => {
+        navLinks.style.display = '';
+        navCta.style.display = '';
+        hamburger.style.opacity = '1';
+      });
+    });
+  </script>
+
+</body>
+</html>
