@@ -132,6 +132,13 @@
     }
     .btn-outline:hover { background: var(--purple-deep); color: var(--white); transform: translateY(-1px); }
 
+    .btn-outline-light {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.5);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.12); border-color: var(--white); transform: translateY(-1px); }
+
     /* ===== NAV ===== */
     nav {
       position: sticky;
@@ -877,6 +884,7 @@
         <li><a href="#who-we-serve">Who We Serve</a></li>
         <li><a href="#why-finism">Why Finism</a></li>
         <li><a href="/gcc-brain">GCC Brain</a></li>
+        <li><a href="/gcc-faq">GCC FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <a href="#contact" class="btn btn-primary nav-cta">Get in Touch</a>
@@ -1013,7 +1021,7 @@
             </svg>
           </div>
           <h3>Operations</h3>
-          <p>Compliance, finance, payroll, HR, legal, and governance. The back-office runs properly so you can focus on building your team.</p>
+          <p>Compliance, finance, payroll, HR, and legal. The back-office runs properly so you can focus on building your team.</p>
         </div>
 
         <div class="service-card">
@@ -1029,11 +1037,11 @@
         <div class="service-card">
           <div class="service-icon" style="background:#EDE8FA;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6D3FC0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              <rect x="9" y="2" width="6" height="4" rx="1"/><rect x="2" y="13" width="6" height="4" rx="1"/><rect x="16" y="13" width="6" height="4" rx="1"/><path d="M12 6v3M5 13v-1.5h14V13"/><polyline points="9.5 20 11 21.5 14.5 18.5"/>
             </svg>
           </div>
-          <h3>Transformation</h3>
-          <p>L&amp;D, Centre of Excellence design, expansion strategy, and insourcing advisory. At BOT transfer, you also get your own copy of the GCC Brain as institutional IP.</p>
+          <h3>Governance</h3>
+          <p>One senior lead owns the build from start to finish, brings your workstream leads in early, and keeps both sides on plan. When someone is clearly accountable, the risk drops and your original goal stays on track.</p>
         </div>
 
       </div>
@@ -1149,6 +1157,10 @@
     <div class="container">
       <h2>Ready to build your GCC the right way?</h2>
       <p>Tell us where you are and what you're trying to build. We'll take it from there.</p>
+      <div class="cta-actions">
+        <a href="#contact" class="btn btn-gold">Start a Conversation →</a>
+        <a href="/gcc-faq" class="btn btn-outline-light">Read the GCC FAQ</a>
+      </div>
     </div>
   </section>
 
