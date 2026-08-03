@@ -346,6 +346,18 @@
     }
     .about-point-text p { font-size: 14px; color: var(--text-muted); }
 
+    .about-point-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--purple-primary);
+      transition: gap 0.18s, color 0.15s;
+    }
+    .about-point-link:hover { color: var(--purple-deep); gap: 10px; }
+
     /* ===== SERVICES CATALOGUE ===== */
     .services {
       padding: var(--section-pad);
@@ -517,6 +529,24 @@
     }
 
     .why-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    .why-card-link {
+      display: block;
+      cursor: pointer;
+    }
+    .why-card-link:hover { border-color: var(--purple-light); box-shadow: var(--shadow-md); }
+
+    .why-card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--purple-primary);
+      transition: gap 0.18s;
+    }
+    .why-card-link:hover .why-card-cta { gap: 10px; }
 
     .why-text .section-sub { max-width: 100%; }
 
@@ -839,13 +869,14 @@
   <nav>
     <div class="container nav-inner">
       <a href="#" class="nav-logo">
-        <img src="images/Finism Logo.png" alt="Finism Solutions" />
+        <img src="images/finism-logo.png" alt="Finism Solutions" />
       </a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#who-we-serve">Who We Serve</a></li>
         <li><a href="#why-finism">Why Finism</a></li>
+        <li><a href="/gcc-brain">GCC Brain</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <a href="#contact" class="btn btn-primary nav-cta">Get in Touch</a>
@@ -901,6 +932,9 @@
               <div class="about-point-text">
                 <strong>Powered with our GCC Brain</strong>
                 <p>Every engagement runs on our GCC Brain, a Digital Brain system powered with years of GCC knowledge and skills. It keeps getting smarter with our every client experience.</p>
+                <a href="/gcc-brain" class="about-point-link">Learn how the GCC Brain works
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
               </div>
             </div>
             <div class="about-point">
@@ -1060,11 +1094,14 @@
             <h4>Segment Focus</h4>
             <p>Mid-market, PE-backed, and enterprise. All underserved by the Big 4.</p>
           </div>
-          <div class="why-card">
+          <a href="/gcc-brain" class="why-card why-card-link">
             <div class="why-card-num">GCC</div>
             <h4>Brain</h4>
             <p>Our digital knowledge system learns from every build and makes the next one faster</p>
-          </div>
+            <span class="why-card-cta">Learn how it works
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </a>
         </div>
 
         <div class="why-text">
