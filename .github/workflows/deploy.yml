@@ -31,8 +31,10 @@ jobs:
         run: npm run build
       - name: Add SPA 404 fallback
         run: cp dist/index.html dist/404.html
-      - name: Give each page its own file
-        run: node scripts/route-pages.mjs
+      - name: Pre-render every page (text, title and description in each page's own file, plus sitemap.xml, robots.txt, llms.txt)
+        run: npm run prerender
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
