@@ -52,3 +52,17 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # tell Bing (and the other IndexNow search engines) which pages exist, right after each publish, so they re-read the
+  # site within hours instead of weeks. The key file (ac9f1c0bf5ce2d2ba3999383817c5c6f.txt) is served by the site to prove the ping is ours.
+  indexnow:
+    runs-on: ubuntu-latest
+    needs: deploy
+    steps:
+      - name: Ping IndexNow with every page in the sitemap
+        run: |
+          sleep 30
+          urls=$(curl -s https://finismsolutions.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | python3 -c 'import sys,json; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          body="{\"host\":\"finismsolutions.com\",\"key\":\"ac9f1c0bf5ce2d2ba3999383817c5c6f\",\"keyLocation\":\"https://finismsolutions.com/ac9f1c0bf5ce2d2ba3999383817c5c6f.txt\",\"urlList\":$urls}"
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$body")
+          echo "IndexNow answered $code (200/202 = accepted)"
